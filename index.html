@@ -42,7 +42,8 @@ a{color:inherit;text-decoration:none}
 .mobile-header{display:none}
 
 /* Sections */
-section{padding:72px 64px}
+section{padding:4vw 0}
+.container{position:relative;max-width:1200px;margin:0 auto;padding:0 20px}
 .kicker{display:flex;align-items:center;gap:14px;color:var(--grey);font-family:'Oswald',sans-serif;
   font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase}
 .kicker::before{content:"";width:44px;height:4px;background:var(--amber)}
@@ -66,7 +67,7 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
 .cta-separator{display:none}
 
 /* About — valeurs exactes du CSS d'Arnaud (content.css) */
-.about{padding:4vw 64px}
+
 .section-header__title{font-family:'Oswald',sans-serif;font-weight:300;font-size:1.5rem}
 .section-header__title-divider{width:70px;height:5px;background-color:var(--amber);margin:24px 0 50px 0}
 .about-layout{display:grid;grid-template-columns:1fr 260px;gap:48px;align-items:start}
@@ -130,7 +131,7 @@ button.btn{border:0;cursor:pointer;width:100%}
   .mobile-header .logo{font-size:24px}
   .mobile-header .name{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1px}
   .mobile-header .burger{margin-left:auto;font-size:24px}
-  section{padding:48px 24px}
+  section{padding:48px 0}
   h2{font-size:32px}
   .intro{min-height:100svh;padding:48px 24px}
   .intro h1{font-size:58px}
@@ -194,6 +195,7 @@ button.btn{border:0;cursor:pointer;width:100%}
     <a class="cta-separator" href="#">Télécharger mon CV</a>
 
     <section class="about" id="about">
+      <div class="container">
       <h2 class="section-header__title">À propos</h2>
       <div class="section-header__title-divider"></div>
       <div class="about-layout">
@@ -215,9 +217,11 @@ button.btn{border:0;cursor:pointer;width:100%}
           </dl>
         </aside>
       </div>
+      </div>
     </section>
 
     <section class="skills" id="skills">
+      <div class="container">
       <h2 class="section-header__title">Compétences</h2>
       <div class="section-header__title-divider"></div>
       <div class="cards">
@@ -234,9 +238,11 @@ button.btn{border:0;cursor:pointer;width:100%}
           <li>Lead développeur, coordination d’équipe</li><li>Revue de code, standards qualité, mentorat</li>
           <li>Priorisation avec les enjeux métier</li><li>Fiabilisation de delivery</li></ul></div>
       </div>
+      </div>
     </section>
 
     <section id="experience">
+      <div class="container">
       <h2 class="section-header__title">Expérience</h2>
       <div class="section-header__title-divider"></div>
       <div class="timeline">
@@ -259,9 +265,11 @@ button.btn{border:0;cursor:pointer;width:100%}
           <p>Reprise complète d’un e-commerce legacy dégradé : stabilisation, refactoring, staging, UX, encadrement d’équipe.</p>
           <div class="stack">PHP · MySQL · JavaScript</div></div>
       </div>
+      </div>
     </section>
 
     <section class="formation" id="formation">
+      <div class="container">
       <h2 class="section-header__title">Formation &amp; transmission</h2>
       <div class="section-header__title-divider"></div>
       <div class="cards">
@@ -270,9 +278,11 @@ button.btn{border:0;cursor:pointer;width:100%}
         <div class="card"><h3>Formateur &amp; mentor</h3><div class="sub">Depuis 2016</div>
           <p>Environ 500 apprenants formés, en centres de formation, écoles, entreprises et administrations. Mentor OpenClassrooms.</p></div>
       </div>
+      </div>
     </section>
 
     <section id="portfolio">
+      <div class="container">
       <h2 class="section-header__title">Portfolio</h2>
       <div class="section-header__title-divider"></div>
       <div class="cards">
@@ -281,9 +291,11 @@ button.btn{border:0;cursor:pointer;width:100%}
         <div class="project"><div class="visual">LiveTunes Studio</div><div class="body"><h3>Automation radio</h3><div class="stack">Logiciel de diffusion</div></div></div>
         <div class="project"><div class="visual">Aeon Studio</div><div class="body"><h3>Studio de diffusion radio</h3><div class="stack">Go · Angular · Tauri</div></div></div>
       </div>
+      </div>
     </section>
 
     <section class="contact" id="contact">
+      <div class="container">
       <h2 class="section-header__title">Contact</h2>
       <div class="section-header__title-divider"></div>
       <div class="contact-grid">
@@ -295,6 +307,7 @@ button.btn{border:0;cursor:pointer;width:100%}
           <textarea class="field" placeholder="Message" required></textarea>
           <button class="btn btn-amber" type="submit">Envoyer le message</button>
         </form>
+      </div>
       </div>
     </section>
   </main>
