@@ -125,16 +125,36 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
 .project h3{font-size:19px;font-weight:600}
 .project .stack{color:var(--grey);margin-top:8px;font-size:14px}
 
-/* Contact */
+/* Contact — valeurs exactes du CSS d'Arnaud + captcha */
 .contact{background:var(--light)}
-.contact-grid{display:grid;grid-template-columns:1fr 396px;gap:56px}
-.contact p{color:#4d4d4d;font-size:17px;line-height:1.6}
-.field{width:100%;border:0;border-radius:6px;background:var(--white);padding:16px 20px;
-  font-family:'Roboto',sans-serif;font-size:15px;margin-bottom:14px}
-textarea.field{min-height:110px;resize:vertical}
-button.btn{border:0;cursor:pointer;width:100%}
-
-/* Mobile */
+.contact-layout{display:grid;gap:32px}
+.contact-lead{margin:0 0 16px;font-family:'Oswald',sans-serif;font-size:1.35rem;font-weight:300;line-height:1.5;letter-spacing:.03em}
+.contact-copy p{margin:0;line-height:1.6}
+.contact-form{display:grid;gap:24px;padding:32px;background:#ffffff;border:1px solid rgba(3,3,1,.08);box-shadow:0 18px 40px rgba(3,3,1,.08)}
+.contact-form__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.form-field{display:grid;gap:10px}
+.form-field--full{grid-column:1/-1}
+.form-field label{font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--black)}
+.form-field input,.form-field textarea{width:100%;border:1px solid rgba(3,3,1,.14);background:#ffffff;color:var(--black);padding:14px 16px;font:inherit;line-height:1.5;transition:border-color .2s ease,box-shadow .2s ease;border-radius:0}
+.form-field textarea{resize:vertical;min-height:180px}
+.form-field input::placeholder,.form-field textarea::placeholder{color:rgba(3,3,1,.45)}
+.form-field input:focus,.form-field textarea:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,180,0,.18)}
+.captcha{display:flex;flex-direction:column;gap:10px}
+.captcha__label{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--black);opacity:.7}
+.captcha__challenge{display:flex;align-items:center;gap:10px}
+.captcha__canvas{display:block;border:1px solid rgba(0,0,0,.18);border-radius:2px;background:#fafafa;user-select:none}
+.captcha__refresh{display:flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid rgba(0,0,0,.22);border-radius:2px;background:transparent;color:var(--black);cursor:pointer;transition:border-color .2s ease,color .2s ease,transform .25s ease;flex-shrink:0}
+.captcha__refresh:hover{border-color:var(--amber);color:var(--amber)}
+.captcha__refresh:active{transform:rotate(180deg)}
+.captcha__refresh svg{width:14px;height:14px;pointer-events:none}
+.captcha__input{flex:1;padding:14px 16px;border:1px solid rgba(3,3,1,.14);background:#ffffff;font:inherit;line-height:1.5;color:var(--black);transition:border-color .2s ease,box-shadow .2s ease}
+.captcha__input:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,180,0,.18)}
+.captcha__status{font-size:.8rem;min-height:1em}
+.captcha__status--error{color:#c0392b}
+.contact-form__actions{display:flex;justify-content:flex-start}
+.contact-form__submit{border:0;background:var(--amber);color:#030301;padding:14px 28px;font-family:'Oswald',sans-serif;font-size:1rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.contact-form__submit:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(255,180,0,.22)}
+@media (max-width:768px){.contact-form{padding:24px}.contact-form__grid{grid-template-columns:1fr}.form-field--full{grid-column:auto}.captcha__challenge{flex-wrap:wrap}}
 @media (max-width:860px){
   .layout{grid-template-columns:1fr}
   .sidebar{display:none}
@@ -317,18 +337,46 @@ button.btn{border:0;cursor:pointer;width:100%}
       <div class="container">
       <h2 class="section-header__title">Contact</h2>
       <div class="section-header__title-divider"></div>
-      <div class="contact-grid">
-        <p>Un besoin de cadrage technique, de refonte applicative ou d’accompagnement sur un projet Symfony, Node.js ou Angular ? Écrivez-moi.</p>
-        <form>
-          <input class="field" type="text" placeholder="Nom" required>
-          <input class="field" type="email" placeholder="Email" required>
-          <input class="field" type="text" placeholder="Sujet">
-          <textarea class="field" placeholder="Message" required></textarea>
-          <button class="btn btn-amber" type="submit">Envoyer le message</button>
+      <div class="contact-layout">
+        <div class="contact-copy">
+          <p class="contact-lead">Vous avez un besoin de cadrage technique, de refonte applicative ou d’accompagnement sur un projet Symfony, Node.js ou Angular ? Écrivez-moi.</p>
+          <p>Je peux intervenir sur des missions d’architecture, de lead développement, de stabilisation de plateforme ou de pilotage technique.</p>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="contact-form__grid">
+            <div class="form-field"><label for="nom">Nom</label><input id="nom" type="text" placeholder="Votre nom" required></div>
+            <div class="form-field"><label for="email">Email</label><input id="email" type="email" placeholder="vous@exemple.com" required></div>
+            <div class="form-field form-field--full"><label for="sujet">Sujet</label><input id="sujet" type="text" placeholder="Objet de votre message" required></div>
+            <div class="form-field form-field--full"><label for="message">Message</label><textarea id="message" placeholder="Décrivez votre besoin, le contexte et vos délais." required></textarea></div>
+          </div>
+          <div class="captcha">
+            <span class="captcha__label">Vérification anti-robot</span>
+            <div class="captcha__challenge">
+              <canvas class="captcha__canvas" id="captcha-canvas" width="180" height="48"></canvas>
+              <button class="captcha__refresh" type="button" id="captcha-refresh" aria-label="Nouveau calcul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg></button>
+              <input class="captcha__input" id="captcha-input" type="text" inputmode="numeric" placeholder="?" required>
+            </div>
+            <span class="captcha__status" id="captcha-status"></span>
+          </div>
+          <div class="contact-form__actions"><button class="contact-form__submit" type="submit">Envoyer le message</button></div>
         </form>
       </div>
       </div>
     </section>
+<script>
+(function(){var a,b;var c=document.getElementById('captcha-canvas'),x=c.getContext('2d');
+function gen(){a=2+Math.floor(Math.random()*8);b=2+Math.floor(Math.random()*8);
+x.fillStyle='#fafafa';x.fillRect(0,0,180,48);
+for(var i=0;i<40;i++){x.fillStyle='rgba(3,3,1,'+(Math.random()*.25)+')';x.fillRect(Math.random()*180,Math.random()*48,2,2);}
+x.strokeStyle='rgba(255,180,0,.5)';x.beginPath();x.moveTo(0,Math.random()*48);x.lineTo(180,Math.random()*48);x.stroke();
+x.fillStyle='#030301';x.font='600 22px Oswald, sans-serif';x.textAlign='center';x.textBaseline='middle';
+x.fillText(a+' \u00d7 '+b+' = ?',90,25);}
+gen();document.getElementById('captcha-refresh').addEventListener('click',function(){gen();document.getElementById('captcha-input').value='';});
+document.getElementById('contact-form').addEventListener('submit',function(e){e.preventDefault();
+var v=parseInt(document.getElementById('captcha-input').value,10),st=document.getElementById('captcha-status');
+if(v!==a*b){st.textContent='Réponse incorrecte, réessayez.';st.className='captcha__status captcha__status--error';gen();return;}
+st.textContent='';window.location.href='mailto:arnaud.bodel@gmail.com?subject='+encodeURIComponent(document.getElementById('sujet').value)+'&body='+encodeURIComponent(document.getElementById('message').value+'\n\n'+document.getElementById('nom').value+' ('+document.getElementById('email').value+')');});})();
+</script>
   </main>
 </div>
 </body>
