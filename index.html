@@ -193,7 +193,7 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
   .mobile-header{display:flex;align-items:center;gap:14px;background:var(--black);color:var(--white);
     padding:18px 20px;position:sticky;top:0;z-index:10}
   .mobile-header .logo{font-size:24px}
-  .mobile-header .name{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1px}
+  .mobile-header .name{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1px;opacity:0;transition:opacity .3s ease}.mobile-header.scrolled .name{opacity:1}
   .mobile-header .burger{margin-left:auto;font-size:24px}
   section{padding:48px 0}
   h2{font-size:32px}
@@ -500,7 +500,7 @@ function onScroll(){var y=window.scrollY+window.innerHeight*0.4,cur=secs[0];
 secs.forEach(function(sec){if(sec.offsetTop<=y)cur=sec;});
 if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)cur=secs[secs.length-1];
 if(cur)setActive(cur.id);}
-window.addEventListener('scroll',onScroll,{passive:true});onScroll();})();
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();var mh=document.querySelector('.mobile-header');function mhScroll(){if(mh)mh.classList.toggle('scrolled',window.scrollY>window.innerHeight*0.6);}window.addEventListener('scroll',mhScroll,{passive:true});mhScroll();})();
 </script>
 </body>
 </html>
