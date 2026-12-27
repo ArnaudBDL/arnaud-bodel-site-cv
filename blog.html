@@ -30,12 +30,13 @@ a{color:inherit;text-decoration:none}
 .sidebar nav{margin:24px -32px 0;display:flex;flex-direction:column}
 .sidebar nav a{font-family:'Oswald',sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:1px;font-size:.9rem;padding:10px 0;margin:0 32px;border-bottom:1px solid #333}
 .sidebar nav a.active,.sidebar nav a:hover{color:var(--amber)}
-.sidebar .langs{margin-top:18px;display:flex;gap:8px;align-items:center;color:rgba(255,255,255,.55);font-family:'Oswald',sans-serif;font-weight:400;letter-spacing:.14em;font-size:.72rem}
+.sidebar nav a:last-child{border-bottom:none}
+.sidebar .langs{margin-top:auto;margin-bottom:20px;display:flex;gap:8px;align-items:center;color:rgba(255,255,255,.55);font-family:'Oswald',sans-serif;font-weight:400;letter-spacing:.14em;font-size:.72rem}
 .sidebar .langs .on{color:var(--amber)}
 .sidebar .langs a{color:rgba(255,255,255,.75);transition:color .2s ease}
 .sidebar .langs a::before{content:"→ ";color:var(--amber)}
 .sidebar .langs a:hover{color:var(--amber)}
-.sidebar .socials{margin-top:auto}
+.sidebar .socials{margin-top:0}
 .sidebar .socials .label{color:rgba(255,255,255,.6);font-family:'Oswald',sans-serif;letter-spacing:.14em;font-size:.75rem;text-transform:uppercase;margin-bottom:10px}
 .sidebar .socials .row{display:flex;gap:12px}
 .sidebar .socials a{width:30px;height:30px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:11px}
@@ -228,7 +229,6 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
   <aside class="sidebar">
     <div class="name">ARNAUD<br>BODEL</div>
     <div class="role">Architecte applicatif<br>Lead Dev Full-Stack</div>
-    <div class="langs"><a href="en.html">English version</a></div>
     <nav>
       <a href="index.html#intro">Introduction</a>
       <a href="index.html#about">À propos</a>
@@ -239,6 +239,7 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
       <a href="blog.html" class="active">Blog</a>
       <a href="index.html#contact">Contact</a>
     </nav>
+    <div class="langs"><a href="en.html">English version</a></div>
     <div class="socials">
       <div class="label">Réseaux</div>
       <div class="row">
