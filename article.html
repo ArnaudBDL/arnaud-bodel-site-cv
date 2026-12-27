@@ -226,6 +226,13 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
 .article blockquote{border-left:4px solid var(--amber);padding:6px 0 6px 20px;margin:24px 0;font-family:'Oswald',sans-serif;font-size:1.2rem;font-weight:300;line-height:1.6}
 .article__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(3,3,1,.08)}
 @media (max-width:768px){.article{padding:28px}.article h1{font-size:1.7rem}}
+
+.lang-link{position:absolute;top:28px;right:36px;z-index:3;font-family:'Oswald',sans-serif;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.lang-link::before{content:"→ ";color:var(--amber)}
+.lang-link:hover{color:var(--amber)}
+.page .lang-link{color:rgba(3,3,1,.7)}
+.page .lang-link:hover{color:#8a6200}
+@media (max-width:768px){.lang-link{top:20px;right:24px}}
 </style>
 </head>
 <body>
@@ -258,7 +265,8 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
       </div>
     </div>
   </aside>
-  <main class="page">
+  <main class="page" style="position:relative">
+      <a class="lang-link" href="en.html">English version</a>
     <div class="container">
       <a class="back-link" href="blog.html">← Tous les articles</a>
       <article class="article">
