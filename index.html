@@ -117,14 +117,19 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
 .formation .card .sub{color:var(--amber);font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
 .formation .card p{line-height:1.6}
 
-/* Portfolio */
-.project{background:var(--light);border-radius:8px;overflow:hidden}
-.project .visual{background:var(--black);color:var(--amber);font-family:'Oswald',sans-serif;
-  font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:34px 32px;font-size:20px}
-.project .body{padding:22px 32px 28px}
-.project h3{font-size:19px;font-weight:600}
-.project .stack{color:var(--grey);margin-top:8px;font-size:14px}
-
+/* Projets personnels — cartes au style exact d'Arnaud */
+.projets-intro{max-width:900px;margin:0 0 28px;line-height:1.75}
+.portfolio-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.project-card{display:grid;gap:16px;padding:28px;background:var(--light);border-top:4px solid var(--amber);box-shadow:0 0 0 rgba(3,3,1,0);transition:box-shadow .35s ease;align-content:start}
+.project-card:hover{box-shadow:0 16px 36px rgba(3,3,1,.08)}
+.project-card__header{display:grid;gap:12px}
+.project-card__title{margin:0;font-family:'Oswald',sans-serif;font-size:1.2rem;font-weight:400;letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
+.project-card__tags{display:flex;flex-wrap:wrap;gap:6px}
+.project-card__desc{margin:0;line-height:1.6}
+.project-card__points{display:grid;gap:8px;margin:0;padding:16px 0 0;list-style:none;border-top:1px solid rgba(3,3,1,.08)}
+.project-card__points li{position:relative;padding-left:18px;font-size:.9rem;color:rgba(3,3,1,.7);line-height:1.5}
+.project-card__points li::before{content:"";position:absolute;top:8px;left:0;width:8px;height:8px;background:var(--amber)}
+@media (max-width:768px){.portfolio-layout{grid-template-columns:1fr}.project-card{padding:22px}}
 
 /* Blog — notes courtes, alternance blanc/gris */
 .blog{background:var(--light)}
@@ -204,7 +209,7 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
       <a href="#skills">Compétences</a>
       <a href="#experience">Expérience</a>
       <a href="#formation">Formation</a>
-      <a href="#portfolio">Portfolio</a>
+      <a href="#projets">Projets</a>
       <a href="#blog">Blog</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -334,15 +339,36 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
       </div>
     </section>
 
-    <section id="portfolio">
+    <section id="projets">
       <div class="container">
-      <h2 class="section-header__title">Portfolio</h2>
+      <h2 class="section-header__title">Projets personnels</h2>
       <div class="section-header__title-divider"></div>
-      <div class="cards">
-        <div class="project"><div class="visual">Noozl.io</div><div class="body"><h3>SaaS de facturation</h3><div class="stack">Symfony · PHP 8 · Docker</div></div></div>
-        <div class="project"><div class="visual">Power365</div><div class="body"><h3>Conférence Microsoft 365</h3><div class="stack">PHP · SEO · CI/CD</div></div></div>
-        <div class="project"><div class="visual">LiveTunes Studio</div><div class="body"><h3>Automation radio</h3><div class="stack">Logiciel de diffusion</div></div></div>
-        <div class="project"><div class="visual">Aeon Studio</div><div class="body"><h3>Studio de diffusion radio</h3><div class="stack">Go · Angular · Tauri</div></div></div>
+      <p class="projets-intro">Ce que je construis de mon côté, de l’idée au produit : des projets menés seul, qui disent autant de ma façon de travailler que mes missions.</p>
+      <div class="portfolio-layout">
+        <article class="project-card">
+          <div class="project-card__header"><h3 class="project-card__title">Noozl.io</h3>
+          <div class="project-card__tags"><span class="tag">Symfony</span><span class="tag">PHP 8</span><span class="tag">Docker</span></div></div>
+          <p class="project-card__desc">SaaS de devis et facturation pour TPE et indépendants, conçu et développé from scratch depuis 2019.</p>
+          <ul class="project-card__points"><li>Règles fiscales complexes, numérotation immuable</li><li>Authentification MFA et OAuth2 multi-fournisseurs</li><li>Pipeline CI/CD GitHub Actions</li></ul>
+        </article>
+        <article class="project-card">
+          <div class="project-card__header"><h3 class="project-card__title">Aeon Studio</h3>
+          <div class="project-card__tags"><span class="tag">Go</span><span class="tag">Angular</span><span class="tag">Tauri</span></div></div>
+          <p class="project-card__desc">Logiciel de diffusion radio : planification, habillage et automation, pensé comme un studio complet.</p>
+          <ul class="project-card__points"><li>Architecture Go, interface Angular/Tauri</li><li>Base SQLite, pensée pour la fiabilité en diffusion</li></ul>
+        </article>
+        <article class="project-card">
+          <div class="project-card__header"><h3 class="project-card__title">DnB One Radio</h3>
+          <div class="project-card__tags"><span class="tag">Radio</span><span class="tag">Drum &amp; Bass</span><span class="tag">Production</span></div></div>
+          <p class="project-card__desc">Une radio dédiée à la drum &amp; bass, construite de zéro : programmation, habillage sonore et rendez-vous hebdomadaire des sorties.</p>
+          <ul class="project-card__points"><li>Weekly Drop : la sélection des sorties chaque vendredi</li><li>Identité sonore et jingles produits en interne</li></ul>
+        </article>
+        <article class="project-card">
+          <div class="project-card__header"><h3 class="project-card__title">Explorations spatiales</h3>
+          <div class="project-card__tags"><span class="tag">Données</span><span class="tag">Cartographie</span><span class="tag">Spatial</span></div></div>
+          <p class="project-card__desc">Suivi des décollages de fusées et exploration des données du système solaire, dans le prolongement de ma reconversion vers le spatial.</p>
+          <ul class="project-card__points"><li>Agenda des lancements et fiches de missions</li><li>DAEU scientifique en cours à l’Université de Lille</li></ul>
+        </article>
       </div>
       </div>
     </section>
