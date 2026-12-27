@@ -194,7 +194,7 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
     padding:18px 20px;position:sticky;top:0;z-index:10}
   .mobile-header .logo{font-size:24px}
   .mobile-header .name{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1px;opacity:0;transition:opacity .3s ease}.mobile-header.scrolled .name{opacity:1}
-  .mobile-header .burger{margin-left:auto;font-size:24px}
+  .mobile-header .burger{margin-left:auto;font-size:24px;cursor:pointer;background:none;border:none;color:var(--white);padding:4px 8px}.mobile-nav{display:none;position:sticky;top:60px;z-index:9;background:var(--black);padding:8px 20px 20px}.mobile-nav.open{display:grid}.mobile-nav a{font-family:'Oswald',sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:1px;font-size:.9rem;padding:12px 0;border-bottom:1px solid #333;color:var(--white)}.mobile-nav a:last-child{border-bottom:none}
   section{padding:48px 0}
   h2{font-size:32px}
   .intro{min-height:100svh;padding:48px 24px}
@@ -253,8 +253,8 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
 
   <main>
     <header class="mobile-header">
-      <span class="name">ARNAUD BODEL</span><span class="burger">☰</span>
-    </header>
+      <span class="name">ARNAUD BODEL</span><button class="burger" aria-label="Menu">☰</button>
+    </header><nav class="mobile-nav"><a href="#intro">Introduction</a><a href="#about">À propos</a><a href="#skills">Compétences</a><a href="#experience">Expérience</a><a href="#formation">Formation</a><a href="#projets">Projets personnels</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav>
 
     <section class="intro" id="intro">
       <a class="lang-link" href="en.html">English version</a>
@@ -502,5 +502,5 @@ if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)cu
 if(cur)setActive(cur.id);}
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();var mh=document.querySelector('.mobile-header');function mhScroll(){if(mh)mh.classList.toggle('scrolled',window.scrollY>window.innerHeight*0.6);}window.addEventListener('scroll',mhScroll,{passive:true});mhScroll();})();
 </script>
-</body>
+<script>(function(){var b=document.querySelector('.mobile-header .burger'),n=document.querySelector('.mobile-nav');if(b&&n){b.addEventListener('click',function(){n.classList.toggle('open');});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');});});}})();</script></body>
 </html>
