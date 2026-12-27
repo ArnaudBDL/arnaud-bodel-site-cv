@@ -7,7 +7,7 @@
 <meta name="description" content="Arnaud Bodel, architecte applicatif et lead développeur full-stack. Expert Symfony, Node.js et Angular. Lille et remote.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&family=Roboto:wght@400;700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Roboto:wght@400;700&display=block" rel="stylesheet">
 <style>
 :root{
   --black:#030301; --white:#ffffff; --amber:#ffb400;
@@ -65,14 +65,19 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
 .portrait{position:absolute;right:-60px;bottom:0;width:880px;max-width:72%;z-index:1;pointer-events:none}
 .cta-separator{display:none}
 
-/* About */
-.about-grid{display:grid;grid-template-columns:1fr 396px;gap:56px}
-.about p{color:#404040;font-size:17px;line-height:1.6;margin-bottom:22px}
-.info-card{background:var(--light);border-left:4px solid var(--amber);border-radius:6px;
-  padding:14px 20px;margin-bottom:16px}
-.info-card .label{font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:2px;
-  text-transform:uppercase;color:var(--grey)}
-.info-card .value{font-weight:700;margin-top:4px}
+/* About — valeurs exactes du CSS d'Arnaud (content.css) */
+.about{padding:4vw 64px}
+.section-header__title{font-family:'Oswald',sans-serif;font-weight:300;font-size:1.5rem}
+.section-header__title-divider{width:70px;height:5px;background-color:var(--amber);margin:24px 0 50px 0}
+.about-layout{display:grid;grid-template-columns:1fr 260px;gap:48px;align-items:start}
+.about-text{display:grid;gap:20px}
+.about-text p{margin:0;line-height:1.75;font-size:1rem;color:var(--black)}
+.about-sidebar{position:sticky;top:32px}
+.about-details{display:grid;gap:0;margin:0;border:1px solid rgba(3,3,1,.08)}
+.about-detail{display:grid;gap:4px;padding:16px 20px;border-bottom:1px solid rgba(3,3,1,.08)}
+.about-detail:last-child{border-bottom:0}
+.about-detail dt{font-family:'Oswald',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.about-detail dd{margin:0;font-size:.9rem;line-height:1.5}
 
 /* Skills */
 .skills{background:var(--light)}
@@ -189,21 +194,26 @@ button.btn{border:0;cursor:pointer;width:100%}
     <a class="cta-separator" href="#">Télécharger mon CV</a>
 
     <section class="about" id="about">
-      <div class="kicker">À propos</div>
-      <h2>Des systèmes qui tiennent<br>dans le temps</h2>
-      <div class="about-grid">
-        <div>
-          <p>Développeur Full-Stack et architecte applicatif avec plus de 15 ans d’expérience sur des projets web à forts enjeux techniques. Mon domaine : les systèmes complexes, les plateformes sous tension et les contextes où la qualité technique fait réellement la différence.</p>
-          <p>J’interviens sur Symfony, Node.js et Angular, en conception from scratch comme en reprise de projets existants : refonte d’architecture, réduction de dette technique, stabilisation de plateforme SaaS.</p>
-          <p>Ce qui m’anime : des API robustes, des architectures lisibles, du code maintenable. Pas de tolérance pour la complexité inutile ni pour les livraisons instables.</p>
+      <h2 class="section-header__title">À propos</h2>
+      <div class="section-header__title-divider"></div>
+      <div class="about-layout">
+        <div class="about-text">
+          <p>Je suis <strong>Arnaud Bodel</strong>, développeur Full-Stack et architecte applicatif avec plus de 15 ans d’expérience sur des projets web à forts enjeux techniques. Mon domaine de prédilection : les systèmes complexes, les plateformes sous tension et les contextes où la qualité technique fait réellement la différence.</p>
+          <p>J’interviens principalement sur des projets <strong>Symfony</strong>, <strong>Node.js</strong> et <strong>Angular</strong>, aussi bien en conception from scratch qu’en reprise de projets existants — refonte d’architecture, réduction de dette technique, stabilisation de plateforme SaaS. J’ai occupé des postes de CTO de fait et de Lead Tech, ce qui m’a amené à combiner responsabilité technique, coordination d’équipe et interface avec les enjeux métier.</p>
+          <p>Ce qui m’anime, c’est de construire des systèmes qui tiennent dans le temps : des API robustes, des architectures lisibles, du code maintenable. Je n’ai pas de tolérance pour la complexité inutile ni pour les livraisons instables.</p>
+          <p>En dehors des missions clients, je développe plusieurs projets personnels — <strong>Noozl.io</strong> (SaaS de facturation), <strong>LiveTunes</strong> (plateforme radio) et <strong>LiveTunes Studio</strong> (logiciel d’automation radio) — qui me servent à explorer des sujets techniques en profondeur, en dehors de toute contrainte commerciale.</p>
+          <p>Je travaille en freelance, en mission courte ou longue, en remote ou en présentiel selon le contexte.</p>
         </div>
-        <div>
-          <div class="info-card"><div class="label">Localisation</div><div class="value">Nord de France · remote possible</div></div>
-          <div class="info-card"><div class="label">Statut</div><div class="value">Freelance</div></div>
-          <div class="info-card"><div class="label">Expérience</div><div class="value">15+ ans</div></div>
-          <div class="info-card"><div class="label">Langues</div><div class="value">Français natif · Anglais technique</div></div>
-          <div class="info-card"><div class="label">Transmission</div><div class="value">Formateur &amp; mentor depuis 2016</div></div>
-        </div>
+        <aside class="about-sidebar">
+          <dl class="about-details">
+            <div class="about-detail"><dt>Localisation</dt><dd>Nord de France<br><em>remote possible</em></dd></div>
+            <div class="about-detail"><dt>Statut</dt><dd>Freelance</dd></div>
+            <div class="about-detail"><dt>Disponibilité</dt><dd>Sur demande</dd></div>
+            <div class="about-detail"><dt>Expérience</dt><dd>15+ ans</dd></div>
+            <div class="about-detail"><dt>Langues</dt><dd>Français (natif),<br>Anglais (technique)</dd></div>
+            <div class="about-detail"><dt>Transmission</dt><dd>Formateur &amp; mentor depuis 2016</dd></div>
+          </dl>
+        </aside>
       </div>
     </section>
 
