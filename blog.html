@@ -193,7 +193,7 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
     padding:18px 20px;position:sticky;top:0;z-index:10}
   .mobile-header .logo{font-size:24px}
   .mobile-header .name{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1px}
-  .mobile-header .burger{margin-left:auto;font-size:24px}
+  .mobile-header .burger{margin-left:auto;font-size:24px;cursor:pointer;background:none;border:none;color:var(--white);padding:4px 8px}.mobile-nav{display:none;position:sticky;top:60px;z-index:9;background:var(--black);padding:8px 20px 20px}.mobile-nav.open{display:grid}.mobile-nav a{font-family:'Oswald',sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:1px;font-size:.9rem;padding:12px 0;border-bottom:1px solid #333;color:var(--white)}.mobile-nav a:last-child{border-bottom:none}
   section{padding:48px 0}
   h2{font-size:32px}
   .intro{min-height:100svh;padding:48px 24px}
@@ -305,5 +305,5 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
     </div>
   </main>
 </div>
-</body>
+<script>(function(){var b=document.querySelector('.mobile-header .burger'),n=document.querySelector('.mobile-nav');if(b&&n){b.addEventListener('click',function(){n.classList.toggle('open');});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');});});}})();</script></body>
 </html>
