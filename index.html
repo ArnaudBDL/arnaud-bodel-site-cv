@@ -489,6 +489,7 @@ st.textContent='';window.location.href='mailto:arnaud.bodel@gmail.com?subject='+
   </main>
 </div>
 <script>
+if(location.hash){document.documentElement.style.scrollBehavior='auto';var t=document.querySelector(location.hash);if(t)t.scrollIntoView();requestAnimationFrame(function(){document.documentElement.style.scrollBehavior='';});}
 (function(){var links=[].slice.call(document.querySelectorAll('.sidebar nav a[href^="#"]'));
 var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
 function setActive(id){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}
