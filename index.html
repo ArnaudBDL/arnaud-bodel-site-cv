@@ -449,5 +449,18 @@ st.textContent='';window.location.href='mailto:arnaud.bodel@gmail.com?subject='+
 </script>
   </main>
 </div>
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('.sidebar nav a[href^="#"]'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+function setActive(id){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}
+links.forEach(function(a){a.addEventListener('click',function(){setActive(a.getAttribute('href').slice(1));});});
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)setActive(e.target.id);});},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(function(sec){obs.observe(sec);});
+function onScroll(){var y=window.scrollY+window.innerHeight*0.4,cur=secs[0];
+secs.forEach(function(sec){if(sec.offsetTop<=y)cur=sec;});
+if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)cur=secs[secs.length-1];
+if(cur)setActive(cur.id);}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();})();
+</script>
 </body>
 </html>
