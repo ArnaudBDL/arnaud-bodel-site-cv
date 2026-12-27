@@ -80,12 +80,16 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
 .about-detail dt{font-family:'Oswald',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
 .about-detail dd{margin:0;font-size:.9rem;line-height:1.5}
 
-/* Skills */
+/* Skills — valeurs exactes du CSS d'Arnaud */
 .skills{background:var(--light)}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.card{background:var(--white);border-top:5px solid var(--amber);border-radius:8px;padding:30px 32px}
-.card h3{font-size:24px;font-weight:600;margin-bottom:18px}
-.card li{list-style:none;color:#4d4d4d;line-height:1.7}
+.skills-layout{display:grid;gap:28px}
+.skills-intro{max-width:900px;margin:0;line-height:1.75}
+.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.skill-card{display:grid;gap:18px;padding:28px;background:#ffffff;border-left:4px solid var(--amber);box-shadow:0 16px 36px rgba(3,3,1,.08);align-content:start}
+.skill-card__title{margin:0;font-family:'Oswald',sans-serif;font-size:1.25rem;font-weight:400;letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
+.skill-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.skill-list li{position:relative;padding-left:18px;line-height:1.5}
+.skill-list li::before{content:"";position:absolute;top:9px;left:0;width:8px;height:8px;background:var(--amber)}
 
 /* Experience */
 .timeline{position:relative;margin-left:190px;border-left:2px solid var(--line);padding-left:40px}
@@ -141,7 +145,7 @@ button.btn{border:0;cursor:pointer;width:100%}
   .portrait{width:400px;max-width:100%}
   .cta-separator{display:block;background:var(--amber);color:var(--black);text-align:center;
     padding:18px;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1px;text-transform:uppercase}
-  .about-grid,.contact-grid,.cards{grid-template-columns:1fr}
+  .about-grid,.contact-grid,.skills-grid{grid-template-columns:1fr}
   .timeline{margin-left:8px;padding-left:28px}
   .job::before{left:-37px}
   .job .dates{position:static;text-align:left;width:auto;margin-bottom:6px}
@@ -224,19 +228,14 @@ button.btn{border:0;cursor:pointer;width:100%}
       <div class="container">
       <h2 class="section-header__title">Compétences</h2>
       <div class="section-header__title-divider"></div>
-      <div class="cards">
-        <div class="card"><h3>Architecture &amp; cadrage</h3><ul>
-          <li>Conception d’architectures web et SaaS</li><li>Audit technique et réduction de dette</li>
-          <li>Modélisation métier</li><li>Choix de stack et gouvernance</li></ul></div>
-        <div class="card"><h3>Backend</h3><ul>
-          <li>Symfony, PHP, API Platform</li><li>Node.js, Express, services REST</li>
-          <li>Sécurité et performance</li><li>Intégration de systèmes tiers</li></ul></div>
-        <div class="card"><h3>Frontend</h3><ul>
-          <li>Angular, applications métier complexes</li><li>Interfaces performance et clarté d’usage</li>
-          <li>HTML, CSS, JavaScript moderne</li><li>Design systems et composants</li></ul></div>
-        <div class="card"><h3>Pilotage technique</h3><ul>
-          <li>Lead développeur, coordination d’équipe</li><li>Revue de code, standards qualité, mentorat</li>
-          <li>Priorisation avec les enjeux métier</li><li>Fiabilisation de delivery</li></ul></div>
+      <div class="skills-layout">
+        <p class="skills-intro">J’interviens sur l’ensemble du cycle de vie d’une application, de la conception technique à la mise en production, avec un niveau d’exigence élevé sur la maintenabilité, la robustesse et la vitesse d’exécution.</p>
+        <div class="skills-grid">
+          <div class="skill-card"><h3 class="skill-card__title">Architecture &amp; cadrage</h3><ul class="skill-list"><li>Conception d’architectures web et SaaS</li><li>Audit technique et réduction de dette</li><li>Découpage fonctionnel et modélisation métier</li><li>Choix de stack, normes et gouvernance technique</li></ul></div>
+          <div class="skill-card"><h3 class="skill-card__title">Backend</h3><ul class="skill-list"><li>Symfony, PHP, API Platform</li><li>Node.js, Express, services REST</li><li>Conception d’API, sécurité et performance</li><li>Intégration de systèmes tiers et workflows métier</li></ul></div>
+          <div class="skill-card"><h3 class="skill-card__title">Frontend</h3><ul class="skill-list"><li>Angular et applications métier complexes</li><li>Interfaces orientées performance et clarté d’usage</li><li>Intégration HTML, CSS, JavaScript moderne</li><li>Structuration de design systems et composants réutilisables</li></ul></div>
+          <div class="skill-card"><h3 class="skill-card__title">Pilotage technique</h3><ul class="skill-list"><li>Lead développeur et coordination d’équipe</li><li>Revue de code, standards qualité et mentorat</li><li>Priorisation technique en lien avec les enjeux métier</li><li>Fiabilisation de delivery et accompagnement produit</li></ul></div>
+        </div>
       </div>
       </div>
     </section>
