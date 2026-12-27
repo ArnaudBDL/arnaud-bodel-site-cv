@@ -354,7 +354,7 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
             <div class="captcha__challenge">
               <canvas class="captcha__canvas" id="captcha-canvas" width="180" height="48"></canvas>
               <button class="captcha__refresh" type="button" id="captcha-refresh" aria-label="Nouveau calcul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg></button>
-              <input class="captcha__input" id="captcha-input" type="text" inputmode="numeric" placeholder="?" required>
+              <input class="captcha__input" id="captcha-input" type="text" placeholder="Recopiez le code" required autocomplete="off">
             </div>
             <span class="captcha__status" id="captcha-status"></span>
           </div>
@@ -364,17 +364,20 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
       </div>
     </section>
 <script>
-(function(){var a,b;var c=document.getElementById('captcha-canvas'),x=c.getContext('2d');
-function gen(){a=2+Math.floor(Math.random()*8);b=2+Math.floor(Math.random()*8);
+(function(){var code;var c=document.getElementById('captcha-canvas'),x=c.getContext('2d');
+var chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function gen(){code='';for(var i=0;i<6;i++)code+=chars[Math.floor(Math.random()*chars.length)];
 x.fillStyle='#fafafa';x.fillRect(0,0,180,48);
-for(var i=0;i<40;i++){x.fillStyle='rgba(3,3,1,'+(Math.random()*.25)+')';x.fillRect(Math.random()*180,Math.random()*48,2,2);}
-x.strokeStyle='rgba(255,180,0,.5)';x.beginPath();x.moveTo(0,Math.random()*48);x.lineTo(180,Math.random()*48);x.stroke();
-x.fillStyle='#030301';x.font='600 22px Oswald, sans-serif';x.textAlign='center';x.textBaseline='middle';
-x.fillText(a+' \u00d7 '+b+' = ?',90,25);}
+for(var i=0;i<60;i++){x.fillStyle='rgba(3,3,1,'+(Math.random()*.3)+')';x.fillRect(Math.random()*180,Math.random()*48,2,2);}
+for(var j=0;j<4;j++){x.strokeStyle='rgba(255,180,0,'+(.3+Math.random()*.4)+')';x.lineWidth=1.5;x.beginPath();x.moveTo(0,Math.random()*48);x.bezierCurveTo(60,Math.random()*48,120,Math.random()*48,180,Math.random()*48);x.stroke();}
+x.textAlign='center';x.textBaseline='middle';
+for(var k=0;k<6;k++){x.save();x.translate(22+k*27,24+(Math.random()*8-4));x.rotate((Math.random()-.5)*.7);
+x.fillStyle=k%2?'#030301':'#8a6200';x.font='600 '+(20+Math.floor(Math.random()*6))+'px Oswald, sans-serif';
+x.fillText(code[k],0,0);x.restore();}}
 gen();document.getElementById('captcha-refresh').addEventListener('click',function(){gen();document.getElementById('captcha-input').value='';});
 document.getElementById('contact-form').addEventListener('submit',function(e){e.preventDefault();
-var v=parseInt(document.getElementById('captcha-input').value,10),st=document.getElementById('captcha-status');
-if(v!==a*b){st.textContent='Réponse incorrecte, réessayez.';st.className='captcha__status captcha__status--error';gen();return;}
+var v=document.getElementById('captcha-input').value.trim().toUpperCase(),st=document.getElementById('captcha-status');
+if(v!==code){st.textContent='Code incorrect, réessayez.';st.className='captcha__status captcha__status--error';gen();return;}
 st.textContent='';window.location.href='mailto:arnaud.bodel@gmail.com?subject='+encodeURIComponent(document.getElementById('sujet').value)+'&body='+encodeURIComponent(document.getElementById('message').value+'\n\n'+document.getElementById('nom').value+' ('+document.getElementById('email').value+')');});})();
 </script>
   </main>
