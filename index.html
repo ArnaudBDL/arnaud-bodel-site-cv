@@ -127,7 +127,7 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
 .formation .card .sub{color:var(--amber);font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
 .formation .card p{line-height:1.6}
 
-/* Projets personnels — cartes au style exact d'Arnaud */
+/* Projets — cartes au style exact d'Arnaud */
 .projets-intro{max-width:900px;margin:0 0 28px;line-height:1.75}
 .portfolio-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .project-card{display:grid;gap:16px;padding:28px;background:var(--light);border-top:4px solid var(--amber);box-shadow:0 0 0 rgba(3,3,1,0);transition:box-shadow .35s ease;align-content:start}
@@ -140,6 +140,25 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
 .project-card__points li{position:relative;padding-left:18px;font-size:.9rem;color:rgba(3,3,1,.7);line-height:1.5}
 .project-card__points li::before{content:"";position:absolute;top:8px;left:0;width:8px;height:8px;background:var(--amber)}
 @media (max-width:768px){.portfolio-layout{grid-template-columns:1fr}.project-card{padding:22px}}
+.project-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:24px;margin:0 0 18px;background:var(--light);border-top:4px solid var(--amber)}
+.project-filter{display:grid;gap:8px}
+.project-filter label{font-family:'Oswald',sans-serif;font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(3,3,1,.65)}
+.project-filter select{width:100%;padding:12px 14px;border:1px solid rgba(3,3,1,.16);border-radius:0;background:#fff;color:var(--black);font:inherit}
+.project-filter select:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,180,0,.18)}
+.project-filterbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 24px}
+.project-count{font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(3,3,1,.6)}
+.project-reset{border:0;background:none;padding:0;font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid var(--amber);cursor:pointer}
+.project-reset:hover{color:#8a6200}
+.project-card[hidden]{display:none}
+.project-card__meta{font-family:'Oswald',sans-serif;font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#8a6200}
+.project-card__link{margin-top:auto;padding-top:6px;font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid var(--amber);justify-self:start}
+.project-card__link:hover{color:#8a6200}
+.project-empty{padding:28px;background:var(--light);line-height:1.6}
+.project-empty[hidden]{display:none}
+.timeline-item__link{font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid var(--amber);justify-self:start}
+.timeline-item__link:hover{color:#8a6200}
+@media (max-width:768px){.project-filters{grid-template-columns:1fr;padding:20px}.project-filterbar{align-items:flex-start;flex-direction:column}}
+
 
 /* Blog — notes courtes, alternance blanc/gris */
 .blog{background:var(--light)}
@@ -232,7 +251,7 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
       <a href="#skills">Compétences</a>
       <a href="#experience">Expérience</a>
       <a href="#formation">Formation</a>
-      <a href="#projets">Projets personnels</a>
+      <a href="#projets">Projets</a>
       <a href="#blog">Blog</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -255,7 +274,7 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
   <main>
     <header class="mobile-header">
       <span class="name">ARNAUD BODEL</span><button class="burger" aria-label="Menu">☰</button>
-    </header><nav class="mobile-nav"><a href="#intro">Introduction</a><a href="#about">À propos</a><a href="#skills">Compétences</a><a href="#experience">Expérience</a><a href="#formation">Formation</a><a href="#projets">Projets personnels</a><a href="#blog">Blog</a><a href="#contact">Contact</a><div class="side-contact"><div class="label">Téléphone</div><a href="tel:+33648409599">06 48 40 95 99</a><div class="label">Email</div><a href="mailto:arnaud.bodel@gmail.com">arnaud.bodel@gmail.com</a></div><div class="socials"><div class="label">Réseaux</div><div class="row"><a href="https://www.linkedin.com/in/arnaudbodel" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="https://github.com/ArnaudBDL" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a><a href="https://www.malt.fr/profile/arnaudbodel" target="_blank" rel="noopener noreferrer" aria-label="Malt">M</a></div></div></nav>
+    </header><nav class="mobile-nav"><a href="#intro">Introduction</a><a href="#about">À propos</a><a href="#skills">Compétences</a><a href="#experience">Expérience</a><a href="#formation">Formation</a><a href="#projets">Projets</a><a href="#blog">Blog</a><a href="#contact">Contact</a><div class="side-contact"><div class="label">Téléphone</div><a href="tel:+33648409599">06 48 40 95 99</a><div class="label">Email</div><a href="mailto:arnaud.bodel@gmail.com">arnaud.bodel@gmail.com</a></div><div class="socials"><div class="label">Réseaux</div><div class="row"><a href="https://www.linkedin.com/in/arnaudbodel" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="https://github.com/ArnaudBDL" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a><a href="https://www.malt.fr/profile/arnaudbodel" target="_blank" rel="noopener noreferrer" aria-label="Malt">M</a></div></div></nav>
 
     <section class="intro" id="intro">
       <a class="lang-link" href="en.html">English version</a>
@@ -319,35 +338,41 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
       <h2 class="section-header__title">Expérience</h2>
       <div class="section-header__title-divider"></div>
       <ol class="timeline">
-        <li class="timeline-item">
-          <div class="timeline-item__meta"><div class="timeline-item__date">2019 — en cours</div><div class="timeline-item__role">Concepteur · Architecte · Développeur</div></div>
-          <div class="timeline-item__body"><h3 class="timeline-item__title">Noozl.io <span class="timeline-item__company">— Projet personnel SaaS</span></h3><p>Conception et développement from scratch d’un SaaS de devis et facturation pour TPE et indépendants. Architecture Symfony modulaire, règles métier légales et fiscales complexes (TVA multi-taux, numérotation immuable), authentification MFA + OAuth2 multi-fournisseurs, génération PDF, pipeline CI/CD GitHub Actions.</p>
-          <div class="timeline-item__tags"><span class="tag">Symfony</span><span class="tag">PHP 8</span><span class="tag">MySQL</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span></div></div>
+        <li class="timeline-item" id="experience-noozl">
+          <div class="timeline-item__meta"><div class="timeline-item__date">2019 — 2024</div><div class="timeline-item__role">Concepteur · Architecte · Développeur</div></div>
+          <div class="timeline-item__body"><h3 class="timeline-item__title">Noozl.io <span class="timeline-item__company">— Produit SaaS personnel</span></h3><p>Conception et développement from scratch d’un SaaS de devis et facturation pour TPE et indépendants. Architecture Symfony modulaire, règles métier légales et fiscales complexes (TVA multi-taux, numérotation immuable), authentification MFA + OAuth2 multi-fournisseurs, génération PDF, pipeline CI/CD GitHub Actions.</p>
+          <div class="timeline-item__tags"><span class="tag">Symfony</span><span class="tag">PHP 8</span><span class="tag">MySQL</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span></div>
+          <a class="timeline-item__link" href="projet-noozl.html">Voir le projet →</a></div>
         </li>
-        <li class="timeline-item">
+        <li class="timeline-item" id="experience-power365">
           <div class="timeline-item__meta"><div class="timeline-item__date">2021 — en cours</div><div class="timeline-item__role">Concepteur · Développeur · Mainteneur</div></div>
           <div class="timeline-item__body"><h3 class="timeline-item__title">Power365 <span class="timeline-item__company">— Client direct (power365.fr)</span></h3><p>Conception et maintenance du site officiel de la conférence annuelle Microsoft 365. Site statique multi-pages, intégration Sessionize, SEO avancé (schema.org Event, OpenGraph), conformité RGPD, CI/CD. Projet reconduit chaque année depuis 2021.</p>
-          <div class="timeline-item__tags"><span class="tag">PHP</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Nginx</span></div></div>
+          <div class="timeline-item__tags"><span class="tag">PHP</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Nginx</span></div>
+          <a class="timeline-item__link" href="projet-power365.html">Voir le projet →</a></div>
         </li>
-        <li class="timeline-item">
+        <li class="timeline-item" id="experience-tunn3l">
           <div class="timeline-item__meta"><div class="timeline-item__date">Oct. 2021 — Déc. 2021</div><div class="timeline-item__role">Développeur senior</div></div>
           <div class="timeline-item__body"><h3 class="timeline-item__title">Tunn3l <span class="timeline-item__company">— Mission (CRM soufflerie / surf indoor)</span></h3><p>Renfort technique sur un CRM métier legacy pour centres de loisirs indoor (chute libre, surf indoor). Refonte du pipeline vidéo multi-serveurs pour absorber les pics de charge, formulaire de réservation dynamique multi-étapes livré en production, déclinaison surf en staging.</p>
-          <div class="timeline-item__tags"><span class="tag">PHP 7</span><span class="tag">JavaScript</span><span class="tag">MySQL</span><span class="tag">Linux</span></div></div>
+          <div class="timeline-item__tags"><span class="tag">PHP 7</span><span class="tag">JavaScript</span><span class="tag">MySQL</span><span class="tag">Linux</span></div>
+          <a class="timeline-item__link" href="projet-tunn3l.html">Voir le projet →</a></div>
         </li>
-        <li class="timeline-item">
+        <li class="timeline-item" id="experience-happychic">
           <div class="timeline-item__meta"><div class="timeline-item__date">2016</div><div class="timeline-item__role">Freelance</div></div>
           <div class="timeline-item__body"><h3 class="timeline-item__title">HappyChic</h3><p>Refonte d’une application tablette vendeurs pour Jules, Brice et Bizzbee. SPA AngularJS, cache multi-enseignes, lazy loading.</p>
-          <div class="timeline-item__tags"><span class="tag">AngularJS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span></div></div>
+          <div class="timeline-item__tags"><span class="tag">AngularJS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span></div>
+          <a class="timeline-item__link" href="projet-happychic.html">Voir le projet →</a></div>
         </li>
-        <li class="timeline-item">
+        <li class="timeline-item" id="experience-click2speak">
           <div class="timeline-item__meta"><div class="timeline-item__date">2014 — 2015</div><div class="timeline-item__role">CTO · Co-fondateur</div></div>
           <div class="timeline-item__body"><h3 class="timeline-item__title">Click2Speak</h3><p>LMS e-learning from scratch : parcours pédagogiques, quiz, progression, SCORM, paiement PayPal.</p>
-          <div class="timeline-item__tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div></div>
+          <div class="timeline-item__tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div>
+          <a class="timeline-item__link" href="projet-click2speak.html">Voir le projet →</a></div>
         </li>
-        <li class="timeline-item">
+        <li class="timeline-item" id="experience-brindilles">
           <div class="timeline-item__meta"><div class="timeline-item__date">2011 — 2012</div><div class="timeline-item__role">Lead technique</div></div>
           <div class="timeline-item__body"><h3 class="timeline-item__title">Brindilles</h3><p>Reprise complète d’un e-commerce legacy dégradé : stabilisation, refactoring, staging, UX, encadrement d’équipe.</p>
-          <div class="timeline-item__tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div></div>
+          <div class="timeline-item__tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div>
+          <a class="timeline-item__link" href="projet-brindilles.html">Voir le projet →</a></div>
         </li>
       </ol>
       </div>
@@ -370,35 +395,145 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
 
     <section id="projets">
       <div class="container">
-      <h2 class="section-header__title">Projets personnels</h2>
+      <h2 class="section-header__title">Projets</h2>
       <div class="section-header__title-divider"></div>
-      <p class="projets-intro">Ce que je construis de mon côté, de l’idée au produit : des projets menés seul, qui disent autant de ma façon de travailler que mes missions.</p>
+      <p class="projets-intro">Réalisations professionnelles et personnelles : produits, missions, logiciels et projets média. Filtrez par type, langage ou technologie, et par méthodologie ou approche, puis ouvrez une fiche pour le contexte, mon rôle et les choix réalisés.</p>
+      <div class="project-filters" aria-label="Filtrer les projets">
+        <div class="project-filter">
+          <label for="project-filter-type">Type de projet</label>
+          <select id="project-filter-type">
+            <option value="all">Tous les types</option>
+            <option value="professionnel">Professionnel</option>
+            <option value="personnel">Personnel</option>
+            <option value="produit">Produit</option>
+          </select>
+        </div>
+        <div class="project-filter">
+          <label for="project-filter-tech">Langage / technologie</label>
+          <select id="project-filter-tech"><option value="all">Toutes les technologies</option><option value="symfony">Symfony</option><option value="php">PHP</option><option value="javascript">JavaScript</option><option value="angular">Angular</option><option value="angularjs">AngularJS</option><option value="go">Go</option><option value="mysql">MySQL</option><option value="docker">Docker</option><option value="github-actions">GitHub Actions</option><option value="html-css">HTML / CSS</option><option value="bootstrap">Bootstrap</option><option value="nginx">Nginx</option><option value="linux">Linux</option><option value="tauri">Tauri</option><option value="sqlite">SQLite</option><option value="radio">Radio &amp; production</option><option value="donnees">Données &amp; cartographie</option></select>
+        </div>
+        <div class="project-filter">
+          <label for="project-filter-method">Méthodologie / approche</label>
+          <select id="project-filter-method"><option value="all">Toutes les approches</option><option value="architecture">Architecture</option><option value="ci-cd">CI/CD</option><option value="produit">Produit</option><option value="legacy">Legacy &amp; refactoring</option><option value="performance">Performance</option><option value="seo-rgpd">SEO &amp; RGPD</option><option value="securite">Sécurité</option><option value="donnees">Données</option><option value="production">Production &amp; contenu</option><option value="automation">Automation</option><option value="encadrement">Encadrement</option></select>
+        </div>
+      </div>
+      <div class="project-filterbar">
+        <div class="project-count" id="project-count" aria-live="polite">11 projets affichés</div>
+        <button class="project-reset" id="project-filter-reset" type="button">Réinitialiser les filtres</button>
+      </div>
       <div class="portfolio-layout">
-        <article class="project-card">
-          <div class="project-card__header"><h3 class="project-card__title">Noozl.io</h3>
-          <div class="project-card__tags"><span class="tag">Symfony</span><span class="tag">PHP 8</span><span class="tag">Docker</span></div></div>
-          <p class="project-card__desc">SaaS de devis et facturation pour TPE et indépendants, conçu et développé from scratch depuis 2019.</p>
-          <ul class="project-card__points"><li>Règles fiscales complexes, numérotation immuable</li><li>Authentification MFA et OAuth2 multi-fournisseurs</li><li>Pipeline CI/CD GitHub Actions</li></ul>
+        <article class="project-card" data-type="personnel produit" data-tech="symfony php mysql docker github-actions" data-method="architecture ci-cd produit securite">
+          <div class="project-card__header">
+            <div class="project-card__meta">Personnel · Produit SaaS · 2019 — 2024</div>
+            <h3 class="project-card__title">Noozl.io</h3>
+            <div class="project-card__tags"><span class="tag">Symfony</span><span class="tag">PHP 8</span><span class="tag">MySQL</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span></div>
+          </div>
+          <p class="project-card__desc">SaaS de devis et facturation pour TPE et indépendants, conçu et développé from scratch. Le projet m’a confronté à des règles métier où une erreur n’est pas seulement un bug : elle peut rendre un document fiscalement invalide.</p>
+          <ul class="project-card__points"><li>Architecture Symfony modulaire pensée pour isoler les règles métier</li><li>TVA multi-taux et numérotation immuable des documents</li><li>Authentification MFA et OAuth2 multi-fournisseurs</li><li>Génération PDF et pipeline CI/CD GitHub Actions</li></ul>
+          <a class="project-card__link" href="projet-noozl.html">Découvrir le projet →</a>
         </article>
-        <article class="project-card">
-          <div class="project-card__header"><h3 class="project-card__title">Aeon Studio</h3>
-          <div class="project-card__tags"><span class="tag">Go</span><span class="tag">Angular</span><span class="tag">Tauri</span></div></div>
-          <p class="project-card__desc">Logiciel de diffusion radio : planification, habillage et automation, pensé comme un studio complet.</p>
-          <ul class="project-card__points"><li>Architecture Go, interface Angular/Tauri</li><li>Base SQLite, pensée pour la fiabilité en diffusion</li></ul>
+        <article class="project-card" data-type="professionnel" data-tech="php html-css javascript bootstrap nginx" data-method="ci-cd seo-rgpd performance">
+          <div class="project-card__header">
+            <div class="project-card__meta">Professionnel · Client direct · 2021 — en cours</div>
+            <h3 class="project-card__title">Power365</h3>
+            <div class="project-card__tags"><span class="tag">PHP</span><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Nginx</span></div>
+          </div>
+          <p class="project-card__desc">Site officiel de la conférence annuelle Microsoft 365, conçu pour être repris chaque année sans repartir de zéro. L’enjeu est autant éditorial que technique : programme, intervenants, référencement, conformité et fiabilité le jour de l’événement.</p>
+          <ul class="project-card__points"><li>Site statique multi-pages maintenu depuis 2021</li><li>Intégration des sessions et intervenants via Sessionize</li><li>SEO avancé : schema.org Event et OpenGraph</li><li>Conformité RGPD et livraison automatisée</li></ul>
+          <a class="project-card__link" href="projet-power365.html">Découvrir le projet →</a>
         </article>
-        <article class="project-card">
-          <div class="project-card__header"><h3 class="project-card__title">DnB One Radio</h3>
-          <div class="project-card__tags"><span class="tag">Radio</span><span class="tag">Drum &amp; Bass</span><span class="tag">Production</span></div></div>
-          <p class="project-card__desc">Une radio dédiée à la drum &amp; bass, construite de zéro : programmation, habillage sonore et rendez-vous hebdomadaire des sorties.</p>
-          <ul class="project-card__points"><li>Weekly Drop : la sélection des sorties chaque vendredi</li><li>Identité sonore et jingles produits en interne</li></ul>
+        <article class="project-card" data-type="personnel produit" data-tech="go angular tauri sqlite" data-method="architecture produit automation">
+          <div class="project-card__header">
+            <div class="project-card__meta">Personnel · Logiciel · En développement</div>
+            <h3 class="project-card__title">Aeon Studio</h3>
+            <div class="project-card__tags"><span class="tag">Go</span><span class="tag">Angular</span><span class="tag">Tauri</span><span class="tag">SQLite</span></div>
+          </div>
+          <p class="project-card__desc">Logiciel de diffusion radio pensé comme un studio complet : planification, habillage et automation. Aeon Studio explore ce qu’implique un outil qui doit rester fiable lorsqu’un programme est en cours de diffusion.</p>
+          <ul class="project-card__points"><li>Moteur et services développés en Go</li><li>Interface Angular intégrée dans une application Tauri</li><li>Données locales structurées avec SQLite</li><li>Architecture pensée pour la fiabilité en diffusion</li></ul>
+          <a class="project-card__link" href="projet-aeon-studio.html">Découvrir le projet →</a>
         </article>
-        <article class="project-card">
-          <div class="project-card__header"><h3 class="project-card__title">Explorations spatiales</h3>
-          <div class="project-card__tags"><span class="tag">Données</span><span class="tag">Cartographie</span><span class="tag">Spatial</span></div></div>
-          <p class="project-card__desc">Suivi des décollages de fusées et exploration des données du système solaire, dans le prolongement de ma reconversion vers le spatial.</p>
-          <ul class="project-card__points"><li>Agenda des lancements et fiches de missions</li><li>DAEU scientifique en cours à l’Université de Lille</li></ul>
+        <article class="project-card" data-type="professionnel produit" data-tech="php mysql javascript" data-method="architecture produit encadrement">
+          <div class="project-card__header">
+            <div class="project-card__meta">Professionnel · Produit e-learning · 2014 — 2015</div>
+            <h3 class="project-card__title">Click2Speak</h3>
+            <div class="project-card__tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span><span class="tag">SCORM</span><span class="tag">PayPal</span></div>
+          </div>
+          <p class="project-card__desc">Plateforme d’apprentissage en ligne construite from scratch : parcours pédagogiques, quiz, suivi de progression, compatibilité SCORM et paiement. Un projet où je portais à la fois la vision technique et les arbitrages produit.</p>
+          <ul class="project-card__points"><li>LMS développé from scratch</li><li>Parcours pédagogiques, quiz et progression des apprenants</li><li>Compatibilité SCORM pour les contenus e-learning</li><li>Paiement en ligne via PayPal</li></ul>
+          <a class="project-card__link" href="projet-click2speak.html">Découvrir le projet →</a>
+        </article>
+        <article class="project-card" data-type="personnel" data-tech="radio" data-method="production produit donnees">
+          <div class="project-card__header">
+            <div class="project-card__meta">Personnel · Radio · En cours</div>
+            <h3 class="project-card__title">DnB One Radio</h3>
+            <div class="project-card__tags"><span class="tag">Radio</span><span class="tag">Drum &amp; Bass</span><span class="tag">Programmation</span><span class="tag">Production</span></div>
+          </div>
+          <p class="project-card__desc">Radio dédiée à la drum &amp; bass, construite de zéro : identité, programmation, habillage sonore et rendez-vous hebdomadaire autour des sorties. Un projet média mené avec la même exigence de structure qu’un produit logiciel.</p>
+          <ul class="project-card__points"><li>Programmation musicale dédiée à la drum &amp; bass</li><li>Weekly Drop : sélection des sorties chaque vendredi</li><li>Identité sonore et jingles produits en interne</li><li>Construction progressive de l’audience et des rendez-vous</li></ul>
+          <a class="project-card__link" href="projet-dnb-one-radio.html">Découvrir le projet →</a>
+        </article>
+        <article class="project-card" data-type="professionnel" data-tech="php javascript mysql linux" data-method="legacy performance">
+          <div class="project-card__header">
+            <div class="project-card__meta">Professionnel · Mission · Octobre — décembre 2021</div>
+            <h3 class="project-card__title">Tunn3l</h3>
+            <div class="project-card__tags"><span class="tag">PHP 7</span><span class="tag">JavaScript</span><span class="tag">MySQL</span><span class="tag">Linux</span></div>
+          </div>
+          <p class="project-card__desc">Renfort technique sur un CRM métier legacy pour centres de loisirs indoor. Mission courte, ciblée sur deux sujets sensibles : absorber les pics de charge du pipeline vidéo et livrer un parcours de réservation dynamique.</p>
+          <ul class="project-card__points"><li>CRM métier pour chute libre et surf indoor</li><li>Refonte du pipeline vidéo multi-serveurs</li><li>Formulaire de réservation dynamique multi-étapes</li><li>Déclinaison surf préparée en staging</li></ul>
+          <a class="project-card__link" href="projet-tunn3l.html">Découvrir le projet →</a>
+        </article>
+        <article class="project-card" data-type="professionnel" data-tech="angularjs javascript bootstrap" data-method="performance produit">
+          <div class="project-card__header">
+            <div class="project-card__meta">Professionnel · Retail · 2016</div>
+            <h3 class="project-card__title">HappyChic</h3>
+            <div class="project-card__tags"><span class="tag">AngularJS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span></div>
+          </div>
+          <p class="project-card__desc">Refonte d’une application tablette destinée aux vendeurs des enseignes Jules, Brice et Bizzbee. Le projet devait rester fluide en magasin, malgré des contextes et des catalogues propres à chaque enseigne.</p>
+          <ul class="project-card__points"><li>Application tablette pour les équipes de vente</li><li>SPA AngularJS multi-enseignes</li><li>Cache adapté aux contextes Jules, Brice et Bizzbee</li><li>Lazy loading pour limiter les chargements initiaux</li></ul>
+          <a class="project-card__link" href="projet-happychic.html">Découvrir le projet →</a>
+        </article>
+        <article class="project-card" data-type="professionnel" data-tech="php mysql javascript" data-method="legacy encadrement performance">
+          <div class="project-card__header">
+            <div class="project-card__meta">Professionnel · E-commerce · 2011 — 2012</div>
+            <h3 class="project-card__title">Brindilles</h3>
+            <div class="project-card__tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span><span class="tag">E-commerce</span></div>
+          </div>
+          <p class="project-card__desc">Reprise complète d’un e-commerce legacy dégradé. Avant d’ajouter des fonctionnalités, il fallait stabiliser la plateforme, remettre de l’ordre dans le code et recréer des conditions de travail saines pour l’équipe.</p>
+          <ul class="project-card__points"><li>Stabilisation d’une plateforme e-commerce dégradée</li><li>Refactoring progressif du code existant</li><li>Mise en place d’un environnement de staging</li><li>Amélioration UX et encadrement d’équipe</li></ul>
+          <a class="project-card__link" href="projet-brindilles.html">Découvrir le projet →</a>
+        </article>
+        <article class="project-card" data-type="personnel produit" data-tech="radio" data-method="produit production">
+          <div class="project-card__header">
+            <div class="project-card__meta">Personnel · Plateforme radio · Projet personnel</div>
+            <h3 class="project-card__title">LiveTunes</h3>
+            <div class="project-card__tags"><span class="tag">Radio</span><span class="tag">Plateforme</span><span class="tag">Produit</span></div>
+          </div>
+          <p class="project-card__desc">Plateforme radio développée comme projet personnel pour explorer en profondeur les sujets techniques liés à la diffusion et aux services associés, en dehors des contraintes d’une mission client.</p>
+          <ul class="project-card__points"><li>Plateforme pensée autour des usages radio</li><li>Exploration technique menée en autonomie</li><li>Projet distinct d’Aeon Studio et de LiveTunes Studio</li></ul>
+          <a class="project-card__link" href="projet-livetunes.html">Découvrir le projet →</a>
+        </article>
+        <article class="project-card" data-type="personnel produit" data-tech="radio" data-method="automation produit production">
+          <div class="project-card__header">
+            <div class="project-card__meta">Personnel · Automation radio · Projet personnel</div>
+            <h3 class="project-card__title">LiveTunes Studio</h3>
+            <div class="project-card__tags"><span class="tag">Radio</span><span class="tag">Automation</span><span class="tag">Logiciel</span></div>
+          </div>
+          <p class="project-card__desc">Logiciel d’automation radio développé comme projet personnel. Il explore la préparation et l’enchaînement des programmes, avec une attention particulière à la logique métier propre à la diffusion.</p>
+          <ul class="project-card__points"><li>Automation des programmes radio</li><li>Exploration des règles d’enchaînement et de planification</li><li>Projet distinct d’Aeon Studio et de LiveTunes</li></ul>
+          <a class="project-card__link" href="projet-livetunes-studio.html">Découvrir le projet →</a>
+        </article>
+        <article class="project-card" data-type="personnel" data-tech="donnees" data-method="donnees produit">
+          <div class="project-card__header">
+            <div class="project-card__meta">Personnel · Spatial · En cours</div>
+            <h3 class="project-card__title">Explorations spatiales</h3>
+            <div class="project-card__tags"><span class="tag">Données</span><span class="tag">Cartographie</span><span class="tag">Spatial</span></div>
+          </div>
+          <p class="project-card__desc">Suivi des décollages de fusées et exploration des données du système solaire. Un projet personnel qui relie développement, visualisation de données et reconversion vers le secteur spatial.</p>
+          <ul class="project-card__points"><li>Agenda des lancements et fiches de missions</li><li>Exploration et mise en forme de données spatiales</li><li>Projet lié au DAEU scientifique en cours</li></ul>
+          <a class="project-card__link" href="projet-explorations-spatiales.html">Découvrir le projet →</a>
         </article>
       </div>
+      <p class="project-empty" id="project-empty" hidden>Aucun projet ne correspond à cette combinaison de filtres. Réinitialisez les filtres ou élargissez un critère.</p>
       </div>
     </section>
 
@@ -470,6 +605,49 @@ h2{font-size:42px;font-weight:600;line-height:1.15;margin:22px 0 36px}
       </div>
       </div>
     </section>
+
+<script>
+(function(){
+  var type=document.getElementById('project-filter-type');
+  var tech=document.getElementById('project-filter-tech');
+  var method=document.getElementById('project-filter-method');
+  var reset=document.getElementById('project-filter-reset');
+  var count=document.getElementById('project-count');
+  var empty=document.getElementById('project-empty');
+  var cards=[].slice.call(document.querySelectorAll('.project-card[data-type]'));
+  if(!type||!tech||!method||!cards.length)return;
+  function matches(card,attr,value){
+    return value==='all'||(' '+card.getAttribute(attr)+' ').indexOf(' '+value+' ')!==-1;
+  }
+  function apply(updateUrl){
+    var visible=0;
+    cards.forEach(function(card){
+      var show=matches(card,'data-type',type.value)&&matches(card,'data-tech',tech.value)&&matches(card,'data-method',method.value);
+      card.hidden=!show;
+      if(show)visible++;
+    });
+    count.textContent=visible+(visible>1?' projets affichés':' projet affiché');
+    empty.hidden=visible!==0;
+    if(updateUrl&&window.history&&window.history.replaceState){
+      var params=new URLSearchParams(window.location.search);
+      [['type',type.value],['tech',tech.value],['method',method.value]].forEach(function(pair){
+        if(pair[1]==='all')params.delete(pair[0]);else params.set(pair[0],pair[1]);
+      });
+      var query=params.toString();
+      window.history.replaceState(null,'',window.location.pathname+(query?'?'+query:'')+window.location.hash);
+    }
+  }
+  var params=new URLSearchParams(window.location.search);
+  [['type',type],['tech',tech],['method',method]].forEach(function(pair){
+    var value=params.get(pair[0]);
+    if(value&&[].some.call(pair[1].options,function(option){return option.value===value;}))pair[1].value=value;
+  });
+  [type,tech,method].forEach(function(select){select.addEventListener('change',function(){apply(true);});});
+  reset.addEventListener('click',function(){type.value='all';tech.value='all';method.value='all';apply(true);});
+  apply(false);
+})();
+</script>
+
 <script>
 (function(){var code;var c=document.getElementById('captcha-canvas'),x=c.getContext('2d');
 var chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
